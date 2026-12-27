@@ -1,0 +1,854 @@
+/*
+ * Oil Book 首页复刻 · 页头
+ * 顶部通知条、品牌（书本图标 + 悬停气泡 + 域名牌）、主导航、操作区
+ */
+
+/* ==========================================================
+   顶部通知条
+   ========================================================== */
+
+.notice {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  border-bottom: 1px solid #e4d3a7;
+  background: linear-gradient(90deg, #faf1d6, #fbf4df 50%, #f8eccb);
+  color: #4a3a1d;
+}
+
+/* 已关闭过的通知条不再占位 */
+.notice-dismissed .notice {
+  display: none;
+}
+
+.notice__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 9px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.notice__copy,
+.notice__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.notice__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid rgba(196, 152, 62, 0.5);
+  border-radius: 999px;
+  background: rgba(242, 196, 90, 0.32);
+  color: #6b4b12;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notice__text {
+  min-width: 0;
+  color: #46361a;
+  font-weight: 520;
+  text-align: center;
+}
+
+/* 金色立体小按钮（通知条与页头 Pro 按钮共用同一套材质） */
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c99e40;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fae6aa, #f1ca69);
+  box-shadow: 0 1px 0 #b88c2e, inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #3d2806;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: filter 0.16s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+}
+
+.btn-amber:hover {
+  filter: brightness(1.03);
+  background: linear-gradient(180deg, #fcebb6, #f4d178);
+}
+
+.btn-amber:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-amber:focus-visible {
+  outline: 2px solid #b88c2e;
+  outline-offset: 1px;
+}
+
+.notice__cta {
+  gap: 4px;
+  padding: 3.5px 11px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.notice__cta:active {
+  transform: translateY(0.5px);
+}
+
+.notice__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #7c6638;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.notice__close:hover {
+  background: rgba(138, 107, 45, 0.12);
+  border-color: rgba(138, 107, 45, 0.22);
+  color: #46361a;
+}
+
+html[data-theme="dark"] .notice {
+  border-bottom-color: #4c3d22;
+  background: linear-gradient(90deg, #241e14, #2a2317 50%, #221c13);
+  color: #e6d2a4;
+}
+
+html[data-theme="dark"] .notice__badge {
+  border-color: rgba(232, 198, 116, 0.42);
+  background: rgba(232, 198, 116, 0.14);
+  color: #f0d48c;
+}
+
+html[data-theme="dark"] .notice__text {
+  color: #e8d5ac;
+}
+
+html[data-theme="dark"] .btn-amber {
+  border-color: #c89d42;
+  background: linear-gradient(180deg, #efd382, #d8ab48);
+  box-shadow: 0 1px 0 #7a5b19, inset 0 1px 0 rgba(255, 250, 232, 0.45);
+  color: #241804;
+}
+
+html[data-theme="dark"] .btn-amber:hover {
+  background: linear-gradient(180deg, #f5dc92, #e0b555);
+}
+
+html[data-theme="dark"] .notice__cta {
+  border-color: #9e7c33;
+  background: linear-gradient(180deg, #e8c674, #cfa449);
+  box-shadow: 0 1px 0 #7b5f22, inset 0 1px 0 rgba(255, 246, 214, 0.45);
+  color: #1d1507;
+}
+
+html[data-theme="dark"] .notice__cta:hover {
+  background: linear-gradient(180deg, #f0d284, #d8ae55);
+}
+
+html[data-theme="dark"] .notice__close {
+  color: #b89f6d;
+}
+
+html[data-theme="dark"] .notice__close:hover {
+  background: rgba(232, 198, 116, 0.14);
+  border-color: rgba(232, 198, 116, 0.24);
+  color: #f0d48c;
+}
+
+/* ==========================================================
+   页头骨架
+   ========================================================== */
+
+/* --ctrl：页头所有小控件的统一高度 */
+.site-header {
+  --ctrl: 30px;
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ==========================================================
+   品牌：书本图标 + 名称 + 域名牌
+   ========================================================== */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.brand__icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+/* 书本图标：一张后衬纸 + 一本倾斜的黄皮书，均按 0.18 缩小后叠在 32px 的格子里 */
+.book-icon {
+  --scale: 0.18;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.book-icon__back,
+.book-icon__front {
+  position: absolute;
+  border-radius: 3px 8px 8px 3px;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.book-icon__back {
+  width: 118px;
+  height: 158px;
+  border: 1px solid #d4c8a8;
+  background: #fffdf7;
+  transform: scale(var(--scale)) rotate(10deg) translate(11px, -1px);
+}
+
+.book-icon__front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 124px;
+  height: 164px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid #d4b65b;
+  background: #fae18c;
+  box-shadow: 6px 9px 0 #e9ddbc;
+  transform: scale(var(--scale)) rotate(-8deg);
+}
+
+.book-icon__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  border-left: 1px solid #d4b65b;
+}
+
+.book-icon__front img {
+  width: 104px;
+  height: 132px;
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .brand:is(:hover, :focus-visible) .book-icon__front {
+    transform: scale(var(--scale)) rotate(-3deg) translateY(-3px);
+  }
+
+  .brand:is(:hover, :focus-visible) .book-icon__back {
+    transform: scale(var(--scale)) rotate(14deg) translate(13px, -3px);
+  }
+}
+
+html[data-theme="dark"] .book-icon {
+  color: #262421;
+}
+
+html[data-theme="dark"] .book-icon__back {
+  border-color: #8f8064;
+  background: #ede4d2;
+}
+
+html[data-theme="dark"] .book-icon__front {
+  border-color: #ba9a42;
+  background: #efd37c;
+  box-shadow: 6px 9px 0 #383023;
+}
+
+html[data-theme="dark"] .book-icon__spine {
+  border-left-color: #ba9a42;
+}
+
+/* 悬停时从图标下方弹出的口号气泡 */
+.brand__bubble {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(38, 36, 33, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 0.3s var(--ease-out), transform 0.4s var(--ease-out), visibility 0.3s;
+}
+
+.brand__bubble::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: 100%;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  transform: translate(-50%, 4px) rotate(225deg);
+}
+
+.brand:is(:hover, :focus-visible) .brand__bubble {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+html[data-theme="dark"] .brand__bubble {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+/* 域名牌：book ✦ oiloil ✦ org */
+.plaque {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 2px 9px 2px 6px;
+  border: 1px dashed rgba(38, 36, 33, 0.16);
+  border-radius: 999px;
+  background: rgba(238, 229, 213, 0.52);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+.plaque__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+}
+
+.plaque__sub {
+  padding: 0.5px 5px;
+  border-radius: 4px;
+  background: rgba(242, 196, 90, 0.28);
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.plaque__sep {
+  flex: none;
+  display: inline-block;
+  transform: translateY(-0.5px) rotate(-8deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.plaque__root {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.brand:is(:hover, :focus-visible) .plaque {
+  border-color: rgba(38, 36, 33, 0.32);
+  background: rgba(242, 233, 216, 0.85);
+  color: var(--ink);
+}
+
+.brand:is(:hover, :focus-visible) .plaque__sep {
+  transform: translateY(-0.5px) rotate(37deg) scale(1.15);
+}
+
+html[data-theme="dark"] .plaque {
+  border-color: rgba(236, 229, 216, 0.16);
+  background: rgba(45, 39, 32, 0.72);
+}
+
+html[data-theme="dark"] .plaque__sub {
+  background: rgba(216, 173, 78, 0.2);
+  color: #eed48f;
+}
+
+html[data-theme="dark"] .brand:is(:hover, :focus-visible) .plaque {
+  border-color: rgba(216, 173, 78, 0.42);
+  background: rgba(58, 49, 38, 0.9);
+  color: var(--ink);
+}
+
+/* ==========================================================
+   主导航
+   ========================================================== */
+
+.topnav {
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  gap: 28px;
+  color: var(--ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.topnav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 0 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  transition: color 0.2s var(--ease-out);
+}
+
+/* 悬停时从中心展开的下划线 */
+.topnav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: #d8c9ab;
+  opacity: 0;
+  transform: scaleX(0.65);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.topnav a:hover {
+  color: var(--ink);
+}
+
+.topnav a:hover::after {
+  opacity: 0.6;
+  transform: scaleX(1);
+}
+
+html[data-theme="dark"] .topnav a::after {
+  background: #6c5b3b;
+}
+
+/* ==========================================================
+   操作区
+   ========================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* 页头小控件的公共形态：统一高度、内容居中、7px 圆角 */
+.ctrl {
+  height: var(--ctrl);
+  min-height: var(--ctrl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0;
+  flex-shrink: 0;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* 浅色浮雕按钮：搜索 / 语言 / 主题 */
+.ctrl--bevel {
+  border: 1px solid #d5c7ae;
+  background: linear-gradient(180deg, #fffdf9, #f5ede0);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgba(122, 95, 37, 0.08);
+  color: #544631;
+  transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+.ctrl--bevel:focus-visible {
+  outline: 2px solid #c8a24b;
+  outline-offset: 2px;
+}
+
+.ctrl--bevel:active {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ctrl--bevel:hover {
+    border-color: #c8a24b;
+    background: linear-gradient(180deg, #fffdf9, #f7e9c7);
+    color: #261d0e;
+  }
+}
+
+html[data-theme="dark"] .ctrl--bevel {
+  border-color: #483e32;
+  background: linear-gradient(180deg, #2a251f, #211d18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 0 rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .ctrl--bevel:hover {
+    border-color: #b89242;
+    background: linear-gradient(180deg, #342d24, #29231b);
+    color: #f6eedf;
+  }
+}
+
+/* 搜索按钮 */
+.search-trigger {
+  gap: 5px;
+  padding-inline: 8px 6px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.search-trigger svg {
+  flex: none;
+  color: #7d6741;
+}
+
+.search-trigger__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 4px;
+  border: 1px solid rgba(173, 152, 114, 0.48);
+  border-radius: 4px;
+  background: rgba(255, 253, 249, 0.85);
+  color: #766750;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html[data-theme="dark"] .search-trigger svg {
+  color: #caa862;
+}
+
+html[data-theme="dark"] .search-trigger__kbd {
+  border-color: #4f4537;
+  background: rgba(255, 255, 255, 0.05);
+  color: #bfb5a4;
+}
+
+/* 语言与主题（字号跟随 .ctrl 的 12px，窄屏再逐级缩小） */
+.locale-btn {
+  width: auto;
+  min-width: var(--ctrl);
+  padding-inline: 7px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.theme-btn {
+  width: var(--ctrl);
+  padding: 0;
+}
+
+.theme-btn svg {
+  display: block;
+  flex: none;
+}
+
+/* 浅色显示月亮、深色显示太阳 */
+html:not([data-theme="dark"]) .theme-btn__sun,
+html[data-theme="dark"] .theme-btn__moon {
+  display: none;
+}
+
+/* 登录 */
+.login-btn {
+  gap: 0;
+  padding-inline: 14px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #fffefa, #f8f3ea);
+  box-shadow: 0 1px 0 #d8cdbb;
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.login-btn:hover {
+  border-color: #cbb68a;
+  background: #f6ebd2;
+}
+
+.login-btn:active {
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .login-btn {
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, #29241e, #201c18);
+  box-shadow: 0 1px 0 #110f0d;
+}
+
+html[data-theme="dark"] .login-btn:hover {
+  border-color: #a6843f;
+  background: #332b21;
+}
+
+/* 开通 Pro */
+.pro-btn {
+  gap: 5px;
+  padding-inline: 14px;
+}
+
+/* ==========================================================
+   响应式
+   ========================================================== */
+
+@media (max-width: 1160px) {
+  /* 导航放不下时挪到第二行 */
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 20px;
+    padding: 20px 0 12px;
+  }
+
+  .topnav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 960px) {
+  .search-trigger {
+    width: var(--ctrl);
+    padding: 0;
+  }
+
+  .search-trigger__kbd,
+  .search-trigger__label {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .notice__inner {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .notice__copy {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .notice__text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .notice__cta {
+    min-height: 36px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+  }
+
+  .notice__close {
+    width: 34px;
+    height: 34px;
+  }
+
+  .site-header {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: 10px 8px;
+    padding-block: 12px 4px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 7px;
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .plaque {
+    display: none;
+  }
+
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .login-btn,
+  .pro-btn {
+    padding-inline: 8px;
+    font-size: 11.5px;
+  }
+
+  /* 导航变成第二行里可横向滑动的一排 */
+  .topnav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topnav a {
+    min-height: 36px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 430px) {
+  .site-header {
+    --ctrl: 29px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .locale-btn {
+    padding-inline: 5.5px;
+    font-size: 11px;
+  }
+
+  .login-btn,
+  .pro-btn {
+    padding-inline: 7px;
+    font-size: 11.5px;
+  }
+
+  .pro-btn {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-header {
+    --ctrl: 28px;
+  }
+
+  .brand {
+    gap: 5px;
+    font-size: 13.5px;
+    letter-spacing: -0.015em;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+
+  .locale-btn {
+    padding-inline: 4.5px;
+    font-size: 10.5px;
+  }
+
+  .login-btn,
+  .pro-btn {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+
+  .pro-btn {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 375px) {
+  .site-header {
+    --ctrl: 27px;
+  }
+
+  .brand {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .locale-btn {
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+
+  .login-btn,
+  .pro-btn {
+    padding-inline: 5px;
+    font-size: 10.5px;
+  }
+
+  .pro-btn {
+    gap: 2.5px;
+  }
+}
+
+@media (max-width: 374px) {
+  .topnav {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-icon__back,
+  .book-icon__front {
+    transition: none;
+  }
+}

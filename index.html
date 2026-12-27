@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oil Book · 非官方学习复刻（静态首页）</title>
+  <meta name="description" content="Oil 欧呦的 AI 实战课程与模型实测站：用原生图文拆解 Vibe Coding、AI Agent 工作流、UI 设计、商业变现，以及 Anthropic/OpenAI 等海外工程长文精选译文。">
+  <meta name="author" content="Oil 欧呦">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://book.oiloil.org">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oil Book">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Oil Book · AI 时代最好的实战指南">
+  <meta property="og:image" content="https://book.oiloil.org/assets/og-card.png">
+
+  <link rel="icon" href="https://book.oiloil.org/assets/icons/oil-book-favicon-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" href="https://book.oiloil.org/assets/icons/oil-book-favicon-v1/180.png">
+  <link rel="preconnect" href="https://book.oiloil.org">
+  <link rel="preload" as="image" href="https://book.oiloil.org/assets/icons/oil-book-mark.webp">
+
+  <!-- 首屏前恢复主题与通知条状态，避免闪动 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var prefs = JSON.parse(localStorage.getItem("oil-book:reader-prefs") || "null");
+        if (prefs && prefs.theme === "dark") root.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("oil-book:notice-dismissed")) root.classList.add("notice-dismissed");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+<div id="replica-study-notice" role="note" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;max-width:min(560px,calc(100vw - 24px));padding:8px 12px;border-radius:10px;background:rgba(17,17,19,.9);color:#fff;font:12px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28);text-align:left">非官方学习复刻 · 仅用于前端学习，不提供登录/注册，也不会收集任何账号或个人信息。原站：book.oiloil.org</div>
+  <!-- 页面背景：网格、顶部光晕、两团金色色斑 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-field" aria-hidden="true">
+    <i class="blob blob-a"></i>
+    <i class="blob blob-b"></i>
+  </div>
+
+  <!-- 顶部通知条 -->
+  <aside class="notice" id="notice" aria-label="Oil Book Pro 永久买断回归通知">
+    <div class="notice__inner">
+      <div class="notice__copy">
+        <span class="notice__badge">永久买断回归</span>
+        <p class="notice__text">Oil Book Pro 现已恢复 ¥199 永久买断，早买更优惠</p>
+      </div>
+      <div class="notice__actions">
+        <button type="button" class="btn-amber notice__cta" data-toast="复刻版未包含 Pro 购买流程">了解详情</button>
+        <button type="button" class="notice__close" id="notice-close" aria-label="关闭顶部通知">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <!-- 页头 -->
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Oil Book 首页">
+        <span class="brand__icon">
+          <span class="book-icon" aria-hidden="true">
+            <span class="book-icon__back"></span>
+            <span class="book-icon__front">
+              <span class="book-icon__spine"></span>
+              <img src="https://book.oiloil.org/assets/icons/oil-book-mark.webp" alt="" width="24" height="24">
+            </span>
+          </span>
+          <span class="brand__bubble" aria-hidden="true">AI 时代最好的实战指南 ✨</span>
+        </span>
+        <span class="brand__name">Oil Book</span>
+        <span class="plaque" aria-label="站点地址 book oiloil org">
+          <span class="plaque__text">
+            <strong class="plaque__sub">book</strong>
+            <svg class="plaque__sep" width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1.2C6.55 4.1 7.9 5.45 10.8 6C7.9 6.55 6.55 7.9 6 10.8C5.45 7.9 4.1 6.55 1.2 6C4.1 5.45 5.45 4.1 6 1.2Z" fill="#E5B343" stroke="#7A6A4F" stroke-width="1.15" stroke-linejoin="round"/>
+            </svg>
+            <span class="plaque__root">oiloil</span>
+            <svg class="plaque__sep" width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1.2C6.55 4.1 7.9 5.45 10.8 6C7.9 6.55 6.55 7.9 6 10.8C5.45 7.9 4.1 6.55 1.2 6C4.1 5.45 5.45 4.1 6 1.2Z" fill="#E5B343" stroke="#7A6A4F" stroke-width="1.15" stroke-linejoin="round"/>
+            </svg>
+            <span class="plaque__root">org</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="https://book.oiloil.org/articles">实战指南</a>
+        <a href="https://book.oiloil.org/blog">博客</a>
+        <a href="https://book.oiloil.org/curated">精选收录</a>
+        <a href="https://book.oiloil.org/models">模型推荐</a>
+        <a href="https://book.oiloil.org/skills">Oil Skill</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="ctrl ctrl--bevel search-trigger" id="search-trigger" aria-label="搜索全站课程、博客与精选（⌘K）" title="搜索全站课程、博客与精选（⌘K）">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span class="search-trigger__label">搜索</span>
+          <kbd class="search-trigger__kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+        <a class="ctrl ctrl--bevel locale-btn" href="https://book.oiloil.org/en" aria-label="Switch to English" title="Switch to English">EN</a>
+        <button type="button" class="ctrl ctrl--bevel theme-btn" id="theme-toggle" aria-label="切换为深色模式" title="切换为深色模式">
+          <svg class="theme-btn__moon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-btn__sun" width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="ctrl login-btn" data-toast="非官方学习复刻：不含登录流程，也不会收集账号信息">登录（未启用）</button>
+        <button type="button" class="ctrl btn-amber pro-btn" data-toast="复刻版未包含 Pro 购买流程">✦ 开通 Pro</button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <!-- 时间线：由 js/app.js 按 js/data.js 渲染 -->
+      <section class="timeline" id="timeline" aria-labelledby="timeline-heading">
+        <h1 class="sr-only" id="timeline-heading">Oil Book 最新上线内容时间线</h1>
+        <div class="timeline__groups" id="timeline-groups"></div>
+      </section>
+
+      <p class="colophon"><span aria-hidden="true">✦</span>Oil Book · AI 时代最好的实战指南</p>
+    </main>
+  </div>
+
+  <!-- 全站搜索 -->
+  <dialog class="search-dialog" id="search-dialog" aria-label="全站搜索">
+    <div class="search-dialog__bar">
+      <svg class="search-dialog__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <input class="search-dialog__input" id="search-input" type="search" aria-label="全站搜索" placeholder="搜索课程、博客或精选关键词…" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-activedescendant="">
+      <button type="button" class="search-dialog__clear" id="search-clear" aria-label="清空搜索" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="search-dialog__close" id="search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-dialog__body" id="search-body">
+      <div class="search-dialog__heading" id="search-heading">推荐阅读</div>
+      <div class="search-dialog__status" id="search-status" hidden></div>
+      <ul class="search-results" id="search-results" role="listbox" aria-label="推荐阅读"></ul>
+      <div class="search-dialog__message" id="search-message" hidden>
+        <div class="search-dialog__message-title">没有找到匹配的内容</div>
+        <div class="search-dialog__message-hint">换个关键词试试</div>
+      </div>
+    </div>
+    <div class="search-dialog__footer">
+      <div class="search-dialog__hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd>切换</span>
+        <span><kbd>↵</kbd>跳转</span>
+        <span><kbd>Esc</kbd>关闭</span>
+      </div>
+      <button type="button" class="search-dialog__pro" data-toast="复刻版未包含 Pro 购买流程">Pro 支持 AI 搜索</button>
+    </div>
+  </dialog>
+
+  <!-- 来源调研卡片 -->
+  <aside class="survey" id="survey" role="region" aria-label="来源调研" data-state="closed" hidden>
+    <div class="survey__header">
+      <div class="survey__title-row">
+        <img class="survey__avatar" src="https://book.oiloil.org/assets/brand/oil-avatar.png" alt="" width="26" height="26" aria-hidden="true" decoding="async">
+        <p class="survey__title">你是怎么发现 Oil Book 的？</p>
+      </div>
+      <button type="button" class="survey__close" id="survey-close" aria-label="关闭来源调研">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.75 2.75 9.25 9.25M9.25 2.75l-6.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="survey__pills" id="survey-pills" role="group" aria-label="你是怎么发现 Oil Book 的？">
+      <button type="button" class="pill" data-value="bilibili" aria-pressed="false">
+        <svg class="pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="#00A1D6" d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/>
+        </svg>
+        <span>B 站</span>
+      </button>
+      <button type="button" class="pill" data-value="douyin" aria-pressed="false">
+        <svg class="pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="#25F4EE" transform="translate(-0.75 -0.55)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          <path fill="#FE2C55" transform="translate(0.75 0.55)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+        <span>抖音</span>
+      </button>
+      <button type="button" class="pill" data-value="xiaohongshu" aria-pressed="false">
+        <svg class="pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.5" fill="#FF2442"/>
+          <path fill="#FFFFFF" transform="translate(2.4 2.4) scale(0.8)" d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/>
+        </svg>
+        <span>小红书</span>
+      </button>
+      <button type="button" class="pill" data-value="wechat" aria-pressed="false">
+        <svg class="pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="#07C160" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18z"/>
+          <path fill="#07C160" d="M23.998 14.53c0-3.364-3.273-6.103-7.31-6.103-4.038 0-7.31 2.739-7.31 6.103 0 3.363 3.272 6.102 7.31 6.102a8.42 8.42 0 0 0 2.388-.344.716.716 0 0 1 .596.081l1.592.931a.28.28 0 0 0 .14.045.245.245 0 0 0 .244-.246c0-.06-.024-.119-.04-.179l-.325-1.238a.49.49 0 0 1 .178-.556c1.54-1.126 2.537-2.785 2.537-4.596zm-9.669-1.012a.973.973 0 0 1-.969-.982c0-.543.434-.982.969-.982.535 0 .97.44.97.982a.973.973 0 0 1-.97.982zm4.718 0a.973.973 0 0 1-.969-.982c0-.543.434-.982.969-.982s.969.44.969.982a.973.973 0 0 1-.969.982z"/>
+        </svg>
+        <span>微信视频号 / 公众号</span>
+      </button>
+      <button type="button" class="pill" data-value="x" aria-pressed="false">
+        <svg class="pill__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+        </svg>
+        <span>X (Twitter)</span>
+      </button>
+      <button type="button" class="pill" data-value="github" aria-pressed="false">
+        <svg class="pill__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        <span>GitHub</span>
+      </button>
+      <button type="button" class="pill" data-value="ai" aria-pressed="false">
+        <svg class="pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="#C68B2C" d="M10.5 3c.5 4.4 2.1 6 6.5 6.5-4.4.5-6 2.1-6.5 6.5-.5-4.4-2.1-6-6.5-6.5 4.4-.5 6-2.1 6.5-6.5Z"/>
+          <path fill="#D9A441" d="M18.25 13.75c.25 2.15 1.1 3 3.25 3.25-2.15.25-3 1.1-3.25 3.25-.25-2.15-1.1-3-3.25-3.25 2.15-.25 3-1.1 3.25-3.25Z"/>
+          <path fill="#D9A441" d="M18.5 3.5c.15 1.3.7 1.85 2 2-1.3.15-1.85.7-2 2-.15-1.3-.7-1.85-2-2 1.3-.15 1.85-.7 2-2Z"/>
+        </svg>
+        <span>AI 推荐（ChatGPT / DeepSeek 等）</span>
+      </button>
+      <button type="button" class="pill" data-value="search" aria-pressed="false">
+        <svg class="pill__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.75" cy="10.75" r="6.75" stroke="#4E7AD1" stroke-width="2.1"/>
+          <path d="m20.5 20.5-4.6-4.6" stroke="#4E7AD1" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span>搜索 / 朋友推荐</span>
+      </button>
+      <button type="button" class="pill pill--other" data-value="other" aria-pressed="false">
+        <svg class="pill__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.75"/>
+          <circle cx="8.2" cy="12" r="1.15" fill="currentColor" fill-opacity="0.72"/>
+          <circle cx="12" cy="12" r="1.15" fill="currentColor" fill-opacity="0.72"/>
+          <circle cx="15.8" cy="12" r="1.15" fill="currentColor" fill-opacity="0.72"/>
+        </svg>
+        <span>其他</span>
+      </button>
+    </div>
+    <div class="survey__other" id="survey-other" aria-hidden="true">
+      <div class="survey__other-inner">
+        <form class="survey__form" id="survey-form">
+          <input class="survey__input" id="survey-input" type="text" maxlength="100" placeholder="欢迎补充（选填）" aria-label="欢迎补充（选填）" tabindex="-1" disabled>
+          <button type="submit" class="survey__submit" tabindex="-1" disabled>提交</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

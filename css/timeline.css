@@ -1,0 +1,467 @@
+/*
+ * Oil Book 首页复刻 · 时间线
+ * 按月分组的内容流：左侧日期、轨道圆点、封面缩略图、标签 / 标题 / 摘要
+ */
+
+.timeline {
+  /* 轨道与标签配色 */
+  --rail: rgba(38, 36, 33, 0.08);
+  --dot: #d8d0c1;
+  --dot-ring: rgba(38, 36, 33, 0.06);
+  --fresh: #c8a24b;
+  --amber: #9a561a;
+  --row-hover: rgba(38, 36, 33, 0.028);
+  --guide: #8c631c;
+  --blog: #39627a;
+  --curated: #66517c;
+  --pro: #98732a;
+
+  width: 100%;
+  max-width: var(--content-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 20px 0 0;
+}
+
+html[data-theme="dark"] .timeline {
+  --rail: rgba(236, 229, 216, 0.09);
+  --dot: #5a5144;
+  --dot-ring: rgba(236, 229, 216, 0.08);
+  --fresh: #d8ad4e;
+  --amber: #e5b967;
+  --row-hover: rgba(255, 255, 255, 0.032);
+  --guide: #dfb96a;
+  --blog: #82b5d1;
+  --curated: #c5b1e2;
+  --pro: #e3c276;
+}
+
+.timeline__group + .timeline__group {
+  margin-top: 34px;
+}
+
+/* 月份标签，如「2026 · 12 月」 */
+.timeline__month {
+  margin: 0 0 14px 104px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.timeline__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 贯穿整组内容的竖向轨道 */
+.timeline__list::before {
+  content: "";
+  position: absolute;
+  left: 74px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: var(--rail);
+  pointer-events: none;
+}
+
+/* ---------- 单条内容 ---------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 60px 28px minmax(0, 1fr);
+  align-items: start;
+  padding: 16px 20px 16px 0;
+  border-radius: 12px;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.entry:hover {
+  background: var(--row-hover);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--fresh);
+  outline-offset: 2px;
+}
+
+.entry__date {
+  display: block;
+  padding-top: 6px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry__dot-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.entry__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--page);
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 1px var(--dot-ring);
+}
+
+/* 新上线的内容圆点为金色 */
+.entry--fresh .entry__dot {
+  background: var(--fresh);
+}
+
+.entry__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  min-width: 0;
+  padding-left: 16px;
+}
+
+.entry__cover {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: center;
+  width: 158px;
+}
+
+/* 封面缩略图：博客为横图，实战指南为带书脊的竖版书皮 */
+.cover {
+  overflow: hidden;
+  background: var(--cover);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover--book {
+  position: relative;
+  width: 114px;
+  height: 152px;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow:
+    2px 0 0 rgba(224, 215, 200, 0.85),
+    0 6px 16px rgba(38, 36, 33, 0.09),
+    0 0 0 1px rgba(38, 36, 33, 0.06);
+}
+
+/* 书脊压痕 */
+.cover--book::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(38, 36, 33, 0.12);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.cover--blog {
+  width: 158px;
+  height: 104px;
+  border-radius: 9px;
+  box-shadow:
+    0 5px 15px rgba(38, 36, 33, 0.08),
+    0 0 0 1px rgba(38, 36, 33, 0.06);
+}
+
+/* 悬停时封面轻轻抬起 */
+.entry:hover .cover--book {
+  transform: translateY(-3px);
+  box-shadow:
+    2px 0 0 rgba(224, 215, 200, 0.9),
+    0 10px 22px rgba(38, 36, 33, 0.13),
+    0 0 0 1px rgba(38, 36, 33, 0.07);
+}
+
+.entry:hover .cover--blog {
+  transform: translateY(-3px);
+  box-shadow:
+    0 9px 20px rgba(38, 36, 33, 0.12),
+    0 0 0 1px rgba(38, 36, 33, 0.07);
+}
+
+html[data-theme="dark"] .cover--book {
+  box-shadow:
+    2px 0 0 #383129,
+    0 8px 20px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(236, 229, 216, 0.1);
+}
+
+html[data-theme="dark"] .cover--blog {
+  box-shadow:
+    0 7px 18px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(236, 229, 216, 0.1);
+}
+
+html[data-theme="dark"] .cover img {
+  filter: brightness(0.95);
+}
+
+/* 图片加载失败时只留下封面的底色块 */
+.cover img.is-broken {
+  visibility: hidden;
+}
+
+.entry__text {
+  flex: 1;
+  min-width: 0;
+  max-width: 68ch;
+  padding-top: 4px;
+}
+
+.entry__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.entry__tag {
+  color: var(--ink-3);
+  font-weight: 580;
+}
+
+.entry__tag--guide {
+  color: var(--guide);
+}
+
+.entry__tag--blog {
+  color: var(--blog);
+}
+
+.entry__tag--curated {
+  color: var(--curated);
+}
+
+.entry__pro {
+  color: var(--pro);
+  font-size: 11.5px;
+  font-weight: 560;
+  opacity: 0.9;
+}
+
+.entry__fresh {
+  color: var(--amber);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.entry__title {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 660;
+  line-height: 1.42;
+  transition: color 0.14s ease;
+}
+
+.entry:hover .entry__title {
+  color: var(--amber);
+}
+
+.entry__excerpt {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.72;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* ---------- 展开更早内容 ---------- */
+
+.timeline__more {
+  margin-top: 24px;
+  padding-left: 104px;
+}
+
+.timeline__more-btn {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: color 0.14s ease;
+}
+
+.timeline__more-btn:hover {
+  color: var(--amber);
+}
+
+.timeline__more-btn:focus-visible {
+  outline: 2px solid var(--fresh);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* 复刻版没有内置更早条目时给出的说明 */
+.timeline__older-note {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.timeline__older-note a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 页脚落款 ---------- */
+
+.colophon {
+  margin: 40px 0 24px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.colophon span {
+  margin-right: 6px;
+  font-size: 10px;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 820px) {
+  .entry__body {
+    gap: 20px;
+    padding-left: 12px;
+  }
+
+  .entry__cover {
+    width: 132px;
+  }
+
+  .cover--book {
+    width: 96px;
+    height: 128px;
+  }
+
+  .cover--blog {
+    width: 132px;
+    height: 88px;
+  }
+
+  .entry__title {
+    font-size: 16.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-top: 12px;
+  }
+
+  .timeline__group + .timeline__group {
+    margin-top: 26px;
+  }
+
+  .timeline__month {
+    margin-left: 6px;
+    margin-bottom: 10px;
+  }
+
+  /* 手机上去掉轨道与圆点，日期移到卡片顶部 */
+  .timeline__list {
+    gap: 8px;
+  }
+
+  .timeline__list::before {
+    display: none;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 6px;
+  }
+
+  .entry__date {
+    margin-bottom: 8px;
+    padding-top: 0;
+    font-size: 11.5px;
+    text-align: left;
+  }
+
+  .entry__dot-col {
+    display: none;
+  }
+
+  .entry__body {
+    gap: 15px;
+    padding-left: 0;
+  }
+
+  .entry__cover {
+    width: 104px;
+  }
+
+  .cover--book {
+    width: 84px;
+    height: 112px;
+    border-radius: 3px 8px 8px 3px;
+  }
+
+  .cover--blog {
+    width: 104px;
+    height: 68px;
+    border-radius: 7px;
+  }
+
+  .entry__text {
+    padding-top: 1px;
+  }
+
+  .entry__meta {
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 11.5px;
+  }
+
+  .entry__title {
+    font-size: 15.5px;
+  }
+
+  .entry__excerpt {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.62;
+    -webkit-line-clamp: 2;
+  }
+
+  .timeline__more {
+    padding-left: 6px;
+  }
+}

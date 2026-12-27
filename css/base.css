@@ -1,0 +1,301 @@
+/*
+ * Oil Book 首页复刻 · 基础层
+ * 设计 token、元素重置、页面背景（网格 + 光晕 + 色斑）、页面外壳、提示条
+ */
+
+/* ---------- 设计 token ---------- */
+
+:root {
+  /* 纸张色系 */
+  --page: #faf8f4;
+  --surface: #fffefc;
+  --sheet: #fffdf9;
+  --cover: #f2e8d9;
+  /* 文字 */
+  --ink: #262421;
+  --ink-2: #57534c;
+  --ink-3: #6e685f;
+  /* 线条 */
+  --line: #e7e1d6;
+  --line-strong: #d8d0c1;
+  /* 点缀 */
+  --gold: #f2c45a;
+  --gold-soft: #f7df94;
+  --hover: #f2ece1;
+  /* 输入框聚焦 */
+  --focus-border: #c8a24b;
+  --focus-bg: #fffefa;
+  --focus-ring: rgba(223, 182, 85, 0.22);
+  --focus-inset: inset 0 1px 2px rgba(76, 59, 31, 0.04);
+
+  --font-sans: "Plus Jakarta Sans", Inter, MiSans, "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shell-max: 1200px;
+  --content-max: 1120px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #161412;
+  --surface: #24201c;
+  --sheet: #1d1a17;
+  --cover: #2b251e;
+  --ink: #ece5d8;
+  --ink-2: #bdb3a3;
+  --ink-3: #968c7c;
+  --line: #312b25;
+  --line-strong: #433b31;
+  --gold: #e5b94e;
+  --gold-soft: #3a2f1b;
+  --hover: #2c2721;
+  --focus-border: #c8a24b;
+  --focus-bg: #29241e;
+  --focus-ring: rgba(216, 173, 78, 0.2);
+  --focus-inset: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- 元素重置 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* hidden 属性优先于任何 display 声明 */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: 0.025em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 弹窗打开时锁定页面滚动 */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary {
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: 0.01em;
+}
+
+input:focus,
+input:focus-visible {
+  outline: none;
+  border-color: var(--focus-border);
+  background: var(--focus-bg);
+  box-shadow: 0 0 0 3px var(--focus-ring), var(--focus-inset);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 页面背景 ---------- */
+
+.bg-grid,
+.bg-glow,
+.bg-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(38, 36, 33, 0.022) 1px, transparent 0),
+    linear-gradient(90deg, rgba(38, 36, 33, 0.022) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+.bg-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242, 196, 90, 0.09), transparent 70%);
+}
+
+.bg-field {
+  overflow: hidden;
+  opacity: 0.035;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 196, 90, 0.9), rgba(242, 196, 90, 0.45) 45%, transparent 74%);
+}
+
+.blob-a {
+  width: 40vmax;
+  height: 40vmax;
+  left: -10vmax;
+  top: -12vmax;
+}
+
+.blob-b {
+  width: 32vmax;
+  height: 32vmax;
+  right: -12vmax;
+  top: 40vh;
+}
+
+html[data-theme="dark"] .bg-grid {
+  background-image:
+    linear-gradient(rgba(236, 229, 216, 0.024) 1px, transparent 0),
+    linear-gradient(90deg, rgba(236, 229, 216, 0.024) 1px, transparent 0);
+}
+
+html[data-theme="dark"] .bg-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(216, 173, 78, 0.075), transparent 70%);
+}
+
+html[data-theme="dark"] .bg-field {
+  opacity: 0.022;
+}
+
+/* ---------- 页面外壳 ---------- */
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: var(--shell-max);
+  margin: auto;
+  padding: 0 40px;
+}
+
+/* 屏幕变窄时逐级收紧两侧留白 */
+@media (max-width: 960px) {
+  .shell {
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 430px) {
+  .shell {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .shell {
+    padding: 0 12px;
+  }
+}
+
+.home-main {
+  padding: 16px 0 64px;
+}
+
+/* ---------- 轻提示 ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  transform: translate(-50%, 12px);
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(38, 36, 33, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.3s var(--ease-soft);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 动效偏好 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
